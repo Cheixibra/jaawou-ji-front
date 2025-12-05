@@ -1,0 +1,187 @@
+/* Conteneur général */
+.container {
+  max-width: 1000px;
+  margin: auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+/* Section recherche alignée à droite */
+.search-section {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 20px;
+}
+
+.search-input {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  margin-right: 10px;
+}
+
+.search-button {
+  padding: 8px 15px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.search-button:hover {
+  background-color: #0056b3;
+}
+
+/* Filtres */
+.filters {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.filter-button {
+  margin-left: 10px;
+  padding: 8px 12px;
+  border: none;
+  background-color: #eee;
+  cursor: pointer;
+}
+
+.filter-button.active {
+  background-color: #007bff;
+  color: white;
+}
+
+/* Carte de voyage */
+.voyage-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 15px;
+  margin-bottom: 15px;
+  background-color: #f9f9f9;
+}
+
+/* Section logo */
+.logo-section {
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  width: 40px;
+  height: 40px;
+  margin-right: 10px;
+}
+
+/* Informations voyage */
+.voyage-info {
+  flex: 2;
+  margin-left: 10px;
+}
+
+.itinerary {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.schedule {
+  font-size: 12px;
+  color: #555;
+}
+
+/* Prix et boutons alignés à droite */
+.voyage-price-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.price {
+  font-size: 16px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.small-button {
+  padding: 5px 10px;
+  font-size: 14px;
+  border-radius: 4px;
+  border: none;
+  margin-top: 5px;
+}
+
+.reserve-button {
+  background-color: #28a745;
+  color: white;
+}
+
+.reserve-button:hover {
+  background-color: #218838;
+}
+
+.details-button {
+  background-color: #007bff;
+  color: white;
+}
+
+.details-button:hover {
+  background-color: #0056b3;
+}
+
+/* Détails */
+.details-section {
+  margin-top: 20px;
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+}
+
+.details-logo {
+  width: 60px;
+  height: 60px;
+  margin-bottom: 10px;
+}
+
+.back-button {
+  padding: 8px 15px;
+  background-color: #ccc;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.back-button:hover {
+  background-color: #bbb;
+}
+.search-button {
+  padding: 8px;
+  background-color: #007bff; /* Couleur de fond */
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.search-button:hover {
+  background-color: #0056b3; /* Couleur au survol */
+}
+
+.search-button svg {
+  width: 18px; /* Taille du SVG */
+  height: 18px;
+  color: white; /* Couleur du SVG */
+}
+.title {
+  text-align: center; /* Centre le texte horizontalement */
+  font-size: 24px; /* Ajuste la taille de la police */
+  font-weight: bold; /* Met le texte en gras */
+  margin-bottom: 20px; /* Ajoute un espace en bas */
+}

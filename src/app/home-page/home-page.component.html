@@ -1,0 +1,243 @@
+<div class="hero-container">
+  <!-- Image de fond -->
+  <div class="hero-bg"></div>
+
+  <!-- Contenu principal -->
+  <div class="hero-content">
+    <h1>Libérez votre vie, voyagez où bon vous semble</h1>
+    <p>
+      Explorez les destinations de rêve et laissez Jaawou Ji vous emmener là où vos envies vous mènent.
+    </p>
+  </div>
+
+  <!-- Boîte de recherche -->
+  <div class="search-box">
+    <div class="tab-container">
+      <button class="tab active">Vol</button>
+      <button class="tab">Hôtel</button>
+    </div>
+
+    <div class="search-container">
+      <div class="search-fields">
+        <div class="field">
+          <label>Départ</label>
+          <input type="text" placeholder="Dubai" />
+        </div>
+        <div class="field">
+          <label>Destination</label>
+          <input type="text" placeholder="New York" />
+        </div>
+        <div class="field">
+          <label>Aller</label>
+          <input type="date" />
+        </div>
+        <div class="field">
+          <label>Retour</label>
+          <input type="date" />
+        </div>
+      </div>
+      <button class="search-button" (click)="goToVoyages()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
+          <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+            d="m17 17l4 4M3 11a8 8 0 1 0 16 0a8 8 0 0 0-16 0" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="container mx-auto py-8">
+  <h2 class="text-3xl font-bold text-center mb-6" style="font-family: 'Apple Chancery', 'serif'">~ Destinations
+    Populaires ~</h2>
+  <br>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div class="bg-white shadow-md rounded-lg overflow-hidden group">
+      <div class="overflow-hidden">
+        <img
+          src="https://images.unsplash.com/photo-1571406252241-db0280bd36cd?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NzJ8fGdyZWNlfGVufDB8fDB8fHww"
+          alt="Adventure Image"
+          class="w-full h-[200px] object-cover transition-transform duration-300 ease-in-out group-hover:scale-105 group-hover:brightness-75">
+      </div>
+      <div class="p-4">
+        <h5 class="text-lg font-bold">Santorini </h5>
+        <p class="text-red-500 text-lg font-semibold">150.000 CFA / par personne</p>
+        <p class="text-gray-500 text-sm">5 days • G87P, Grèce</p>
+        <p class="mt-2 text-gray-600 text-sm">Santorin, île grecque réputée pour ses paysages magnifiques, ses plages et
+          ses couchers de soleil inoubliables, est une destination idéale pour une escapade romantique.</p>
+      </div>
+    </div>
+    <div class="bg-white shadow-md rounded-lg overflow-hidden group">
+      <div class="overflow-hidden">
+        <img
+          src="https://images.unsplash.com/photo-1573790387438-4da905039392?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8YmFsaXxlbnwwfHwwfHx8MA%3D%3D"
+          alt="Adventure Image"
+          class="w-full h-[200px] object-cover transition-transform duration-300 ease-in-out group-hover:scale-105 group-hover:brightness-75">
+      </div>
+      <div class="p-4">
+        <h5 class="text-lg font-bold">Bali</h5>
+        <p class="text-red-500 text-lg font-semibold">180.000 CFA / par personne</p>
+        <p class="text-gray-500 text-sm">5 days • G87P, Indonésie</p>
+        <p class="mt-2 text-gray-600 text-sm">Bali, île indonésienne, séduit par ses plages, ses rizières et ses
+          temples, offrant un parfait mélange de nature et de culture.</p>
+      </div>
+    </div>
+    <div class="bg-white shadow-md rounded-lg overflow-hidden group">
+      <div class="overflow-hidden">
+        <img
+          src="https://images.unsplash.com/photo-1600520611035-84157ad4084d?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTV8fGVneXB0ZXxlbnwwfHwwfHx8MA%3D%3D"
+          alt="Adventure Image"
+          class="w-full h-[200px] object-cover transition-transform duration-300 ease-in-out group-hover:scale-105 group-hover:brightness-75">
+      </div>
+      <div class="p-4">
+        <h5 class="text-lg font-bold">Caire</h5>
+        <p class="text-red-500 text-lg font-semibold">160.000 CFA / par personne</p>
+        <p class="text-gray-500 text-sm">5 days • G87P, Egypte</p>
+        <p class="mt-2 text-gray-600 text-sm">L'Égypte, terre de mystères et d'histoire, est célèbre pour ses pyramides,
+          ses temples antiques et le majestueux Nil. Une destination incontournable pour les passionnés de culture et
+          d'aventure.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class=" py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-4xl font-bold text-center text-black mb-12" style="font-family: 'Apple Chancery', 'serif'">~ Ce que
+      disent nous clients ! ~</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      <!-- Testimonial 1 -->
+      <div class="bg-white p-8 rounded-xl shadow-xl transform hover:scale-105 transition duration-300">
+        <div class="flex items-center space-x-4">
+          <img src="https://www.w3schools.com/w3images/avatar2.png" alt="Client 1"
+            class="w-16 h-16 rounded-full border-4 border-pink-500">
+          <div>
+            <h3 class="text-xl font-semibold text-gray-800">Moussa</h3>
+            <p class="text-gray-500">Voyageur</p>
+          </div>
+        </div>
+        <p class="mt-6 text-lg text-gray-700 italic">"J'ai eu une expérience incroyable en réservant avec cette agence !
+          Le voyage s'est déroulé à la perfection et le service client était excellent. Je recommande vivement !"</p>
+        <div class="mt-4 flex items-center space-x-3">
+          <span class="text-yellow-500 text-2xl">★★★★★</span>
+        </div>
+      </div>
+      <!-- Testimonial 2 -->
+      <div class="bg-white p-8 rounded-xl shadow-xl transform hover:scale-105 transition duration-300">
+        <div class="flex items-center space-x-4">
+          <img src="https://www.w3schools.com/w3images/avatar3.png" alt="Client 2"
+            class="w-16 h-16 rounded-full border-4 border-pink-500">
+          <div>
+            <h3 class="text-xl font-semibold text-gray-800">Fallou</h3>
+            <p class="text-gray-500">Aventurier</p>
+          </div>
+        </div>
+        <p class="mt-6 text-lg text-gray-700 italic">"J'ai voyagé à Bali avec cette agence et c'était la meilleure
+          décision ! Le processus de réservation a été facile et sans accroc. Je les utiliserai définitivement à
+          nouveau."</p>
+        <div class="mt-4 flex items-center space-x-3">
+          <span class="text-yellow-500 text-2xl">★★★★★</span>
+        </div>
+      </div>
+      <!-- Testimonial 3 -->
+      <div class="bg-white p-8 rounded-xl shadow-xl transform hover:scale-105 transition duration-300">
+        <div class="flex items-center space-x-4">
+          <img src="https://www.w3schools.com/w3images/avatar1.png" alt="Client 3"
+            class="w-16 h-16 rounded-full border-4 border-pink-500">
+          <div>
+            <h3 class="text-xl font-semibold text-gray-800">Jean </h3>
+            <p class="text-gray-500">Voyageur d'affaires</p>
+          </div>
+        </div>
+        <p class="mt-6 text-lg text-gray-700 italic">"En tant que voyageur fréquent pour le travail, cette agence a
+          rendu la réservation de mes voyages tellement plus facile. Leur souci du détail est inégalé. Je continuerai à
+          les utiliser !"</p>
+        <div class="mt-4 flex items-center space-x-3">
+          <span class="text-yellow-500 text-2xl">★★★★★</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="partners-section py-16">
+  <div class="container mx-auto text-center">
+    <h2 class="text-4xl font-bold mb-12 " style="font-family: 'Apple Chancery', 'serif'">~ Nos Partenaires ~</h2>
+
+    <!-- Carrousel de Logos -->
+    <div class="partners-carousel overflow-hidden">
+      <div class="partners-wrapper flex space-x-10 animate-marquee">
+        <!-- Logo 1 -->
+        <div class="partner-logo">
+          <img src="https://www.svgrepo.com/show/303108/google-icon-logo.svg" alt="MTN Logo" class="w-32 h-auto" />
+        </div>
+        <!-- Logo 2 -->
+        <div class="partner-logo">
+          <img src="https://www.svgrepo.com/show/303137/airbnb-2-logo.svg" alt="Orange Logo" class="w-32 h-auto" />
+        </div>
+        <!-- Logo 3 -->
+        <div class="partner-logo">
+          <img src="https://www.svgrepo.com/show/303146/ethereum-logo.svg" alt="Bouygues Telecom" class="w-32 h-auto" />
+        </div>
+        <!-- Logo 4 -->
+        <div class="partner-logo">
+          <img src="https://www.svgrepo.com/show/303205/html-5-logo.svg" alt="CFAO Logo" class="w-32 h-auto" />
+        </div>
+        <!-- Logo 5 -->
+        <div class="partner-logo">
+          <img src="https://www.svgrepo.com/show/303168/amazon-icon-logo.svg" alt="TotalEnergies Logo"
+            class="w-32 h-auto" />
+        </div>
+        <!-- Logo 6 -->
+        <div class="partner-logo">
+          <img src="https://www.svgrepo.com/show/303210/figma-1-logo.svg" alt="Unilever Logo" class="w-32 h-auto" />
+        </div>
+        <div class="partner-logo">
+          <img src="https://www.svgrepo.com/show/303248/mastercard-2-logo.svg" alt="Unilever Logo"
+            class="w-32 h-auto" />
+        </div>
+        <div class="partner-logo">
+          <img src="https://www.svgrepo.com/show/303208/php-1-logo.svg" alt="Unilever Logo" class="w-32 h-auto" />
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container mx-auto text-center">
+    <!-- Carrousel de Logos -->
+    <div class="partners-carousel overflow-hidden">
+      <div class="partners-wrapper flex space-x-10 animate-marquee">
+        <!-- Logo 1 -->
+        <div class="partner-logo">
+          <img src="https://www.svgrepo.com/show/303283/microsoft-powerpoint-2013-logo.svg" alt="MTN Logo"
+            class="w-32 h-auto" />
+        </div>
+        <!-- Logo 2 -->
+        <div class="partner-logo">
+          <img src="https://www.svgrepo.com/show/303303/oracle-6-logo.svg" alt="Orange Logo" class="w-32 h-auto" />
+        </div>
+        <!-- Logo 3 -->
+        <div class="partner-logo">
+          <img src="https://www.svgrepo.com/show/303287/bitcoin-logo.svg" alt="Bouygues Telecom" class="w-32 h-auto" />
+        </div>
+        <!-- Logo 4 -->
+        <div class="partner-logo">
+          <img src="https://www.svgrepo.com/show/303301/postgresql-logo.svg" alt="CFAO Logo" class="w-32 h-auto" />
+        </div>
+        <!-- Logo 5 -->
+        <div class="partner-logo">
+          <img src="https://www.svgrepo.com/show/303230/angular-icon-logo.svg" alt="TotalEnergies Logo"
+            class="w-32 h-auto" />
+        </div>
+        <!-- Logo 6 -->
+        <div class="partner-logo">
+          <img src="https://www.svgrepo.com/show/303266/nodejs-icon-logo.svg" alt="Unilever Logo" class="w-32 h-auto" />
+        </div>
+        <div class="partner-logo">
+          <img src="https://www.svgrepo.com/show/303308/asus-6630-logo.svg" alt="Unilever Logo" class="w-32 h-auto" />
+        </div>
+        <div class="partner-logo">
+          <img src="https://www.svgrepo.com/show/303600/typescript-logo.svg" alt="Unilever Logo" class="w-32 h-auto" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

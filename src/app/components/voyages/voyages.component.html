@@ -1,0 +1,235 @@
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+
+<div class="container py-4">
+  <h1 class="text-center mb-3">Liste des Voyages</h1>
+
+  <!-- Gestion des erreurs -->
+  <div *ngIf="errorMessage" class="alert alert-danger">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Basculer entre Vue Table et Vue Cartes -->
+  <div class="mb-3 text-center">
+    <button class="btn btn-primary" (click)="toggleView()">
+      Basculer vers {{ isTableView ? 'Vue Cartes' : 'Vue Table' }}
+    </button>
+  </div>
+
+  <!-- Vue Table -->
+  <div *ngIf="isTableView">
+    <table class="table table-bordered table-responsive-md" *ngIf="voyages.length > 0; else noData">
+      <thead>
+      <tr>
+        <th>ID</th>
+        <th>Destination</th>
+        <th>Date de Départ</th>
+        <th>Prix</th>
+        <th>Disponibilité</th>
+        <th>Actions</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr *ngFor="let voyage of voyages; trackBy: trackById">
+        <td>{{ voyage.id }}</td>
+        <td>{{ voyage.destination }}</td>
+        <td>{{ voyage.date_depart | date:'longDate' }}</td>
+        <td>{{ voyage.prix | currency:'EUR' }}</td>
+        <td>
+            <span class="badge" [ngClass]="{
+              'bg-success': voyage.disponibilite,
+              'bg-danger': !voyage.disponibilite
+            }">
+              {{ voyage.disponibilite ? 'Oui' : 'Non' }}
+            </span>
+        </td>
+        <td>
+          <button class="btn btn-warning btn-sm" (click)="onEdit(voyage)">Modifier</button>
+          <button class="btn btn-danger btn-sm" (click)="deleteVoyage(voyage.id)">Supprimer</button>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Vue Cartes -->
+  <div *ngIf="!isTableView">
+    <div class="row">
+      <div class="col-md-4 mb-4" *ngFor="let voyage of voyages; trackBy: trackById">
+        <div class="card h-100 shadow-sm">
+          <img
+            src="https://source.unsplash.com/400x300/?travel,{{ voyage.destination }}"
+            alt="Image de {{ voyage.destination }}"
+            class="card-img-top"
+          />
+          <div class="card-body">
+            <h5 class="card-title text-primary">{{ voyage.destination }}</h5>
+            <p>
+              <strong>Départ :</strong> {{ voyage.date_depart | date:'longDate' }} <br />
+              <strong>Prix :</strong> {{ voyage.prix | currency:'EUR' }} <br />
+              <strong>Disponible :</strong>
+              <span class="badge" [ngClass]="{
+                'bg-success': voyage.disponibilite,
+                'bg-danger': !voyage.disponibilite
+              }">
+                {{ voyage.disponibilite ? 'Oui' : 'Non' }}
+              </span>
+            </p>
+          </div>
+          <div class="card-footer d-flex justify-content-between">
+            <button
+              class="btn btn-warning btn-sm"
+              (click)="onEdit(voyage)"
+            >
+              Modifier
+            </button>
+            <button
+              class="btn btn-danger btn-sm"
+              (click)="deleteVoyage(voyage.id)"
+            >
+              Supprimer
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Indicateur de chargement -->
+  <div *ngIf="isLoading" class="alert alert-info text-center mt-4">
+    Chargement des données, veuillez patienter...
+  </div>
+
+  <!-- Aucun voyage disponible -->
+  <ng-template #noData>
+    <div class="alert alert-warning text-center">
+      Aucun voyage disponible pour l'instant.
+    </div>
+  </ng-template>
+
+  <!-- Formulaire de recherche -->
+  <div class="card my-4">
+    <div class="card-header bg-primary text-white">
+      <h5>Recherche de Voyages</h5>
+    </div>
+    <div class="card-body">
+      <form [formGroup]="searchForm" (ngSubmit)="onSearch()">
+        <div class="row">
+          <div class="col-md-3">
+            <label for="search_destination">Destination</label>
+            <input
+              type="text"
+              id="search_destination"
+              class="form-control"
+              formControlName="destination"
+              placeholder="Entrez la destination"
+            />
+          </div>
+          <div class="col-md-3">
+            <label for="search_date_depart">Date de Départ</label>
+            <input
+              type="date"
+              id="search_date_depart"
+              class="form-control"
+              formControlName="date_depart"
+            />
+          </div>
+          <div class="col-md-2">
+            <label for="search_prix_min">Prix Min</label>
+            <input
+              type="number"
+              id="search_prix_min"
+              class="form-control"
+              formControlName="prix_min"
+              placeholder="Min"
+            />
+          </div>
+          <div class="col-md-2">
+            <label for="search_prix_max">Prix Max</label>
+            <input
+              type="number"
+              id="search_prix_max"
+              class="form-control"
+              formControlName="prix_max"
+              placeholder="Max"
+            />
+          </div>
+          <div class="col-md-2 d-flex align-items-end">
+            <button type="submit" class="btn btn-primary w-100">Rechercher</button>
+          </div>
+        </div>
+        <div class="mt-3 text-end">
+          <button type="button" class="btn btn-secondary" (click)="resetFilters()">Réinitialiser les filtres</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Formulaire d'édition -->
+  <div *ngIf="isEditing" class="card my-4">
+    <div class="card-header bg-warning text-dark">
+      <h5>Modifier le Voyage</h5>
+    </div>
+    <div class="card-body">
+      <form [formGroup]="editForm" (ngSubmit)="onUpdate()">
+        <div class="row">
+          <div class="col-md-6">
+            <label for="mod_partenaire_id">ID Partenaire</label>
+            <input
+              type="number"
+              id="mod_partenaire_id"
+              class="form-control"
+              formControlName="partenaire_id"
+              placeholder="Entrez l'ID du partenaire"
+            />
+          </div>
+          <div class="col-md-6">
+            <label for="mod_destination">Destination</label>
+            <input
+              type="text"
+              id="mod_destination"
+              class="form-control"
+              formControlName="destination"
+              placeholder="Entrez la destination"
+            />
+          </div>
+          <div class="col-md-6">
+            <label for="mod_date_depart">Date de Départ</label>
+            <input
+              type="date"
+              id="mod_date_depart"
+              class="form-control"
+              formControlName="date_depart"
+            />
+          </div>
+          <div class="col-md-6">
+            <label for="mod_prix">Prix</label>
+            <input
+              type="number"
+              id="mod_prix"
+              class="form-control"
+              formControlName="prix"
+              placeholder="Entrez le prix"
+            />
+          </div>
+          <div class="col-md-6">
+            <label for="mod_disponibilite">Disponibilité</label>
+            <select
+              id="mod_disponibilite"
+              class="form-control"
+              formControlName="disponibilite"
+            >
+              <option [value]="true">Disponible</option>
+              <option [value]="false">Indisponible</option>
+            </select>
+          </div>
+          <div class="col-md-6 d-flex align-items-end">
+            <button type="submit" class="btn btn-warning w-100">
+              Enregistrer les modifications
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
