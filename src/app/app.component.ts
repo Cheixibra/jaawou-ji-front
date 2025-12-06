@@ -35,10 +35,16 @@ export class AppComponent {
     this.router.events.pipe(
       filter(event => event instanceof NavigationEnd)
     ).subscribe((event: any) => {
-      // Masquer le footer et header sur les pages d'authentification
+      // Masquer le footer et header sur les pages d'authentification et dashboard
       const isAuthPage = event.url.includes('/login') || event.url.includes('/register');
-      this.showFooter = !isAuthPage;
-      this.showHeader = !isAuthPage;
+      const isDashboardPage = event.url.includes('/dashboard') ||
+        event.url.includes('/users') ||
+        event.url.includes('/clients') ||
+        event.url.includes('/voyages-management') ||
+        event.url.includes('/reservations-management');
+
+      this.showFooter = !isAuthPage && !isDashboardPage;
+      this.showHeader = !isAuthPage && !isDashboardPage;
     });
   }
 }

@@ -1,94 +1,110 @@
-<div class="container">
-  <h1 class="title" style="font-family: 'Apple Chancery', 'serif'">~ Liste des voyages disponibles ~</h1>
+<div class="max-w-6xl mx-auto p-6">
+  <h1 class="text-center text-4xl font-bold mb-8 text-gray-800" style="font-family: 'Apple Chancery', 'serif'">
+    ✈️ ~ Liste des voyages disponibles ~ 🌍
+  </h1>
 
   <!-- Section de recherche alignée à droite -->
-  <div class="search-section">
-    <input
-      type="text"
-      placeholder="Search a flight (ex : Dakar)"
-      [(ngModel)]="searchQuery"
-      class="search-input"
-    />
-    <button class="search-button" (click)="onSearch()">
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="16"
-        height="16"
-        fill="currentColor"
-        class="bi bi-search"
-        viewBox="0 0 16 16"
-      >
+  <div class="flex justify-end mb-6">
+    <input type="text" placeholder="🔍 Rechercher un vol (ex : Dakar)" [(ngModel)]="searchQuery"
+      class="px-4 py-2 border-2 border-gray-300 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 w-72" />
+    <button
+      class="px-6 py-2 bg-blue-500 text-white rounded-r-lg hover:bg-blue-600 transition-all duration-300 flex items-center justify-center"
+      (click)="onSearch()">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" class="bi bi-search"
+        viewBox="0 0 16 16">
         <path
-          d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.099zm-5.442 1.398a5.5 5.5 0 1 1 0-11 5.5 5.5 0 0 1 0 11z"
-        />
+          d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.099zm-5.442 1.398a5.5 5.5 0 1 1 0-11 5.5 5.5 0 0 1 0 11z" />
       </svg>
     </button>
-
   </div>
 
   <!-- Filtres de tri -->
-  <div class="filters">
-    <span>Trier par :</span>
-    <button class="filter-button active">Recommandé</button>
-    <button class="filter-button">Prix le plus bas</button>
-    <button class="filter-button">Horaires</button>
+  <div class="flex items-center mb-6 gap-3">
+    <span class="text-gray-700 font-semibold">Trier par :</span>
+    <button class="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-all">Recommandé</button>
+    <button class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-all">Prix le plus
+      bas</button>
+    <button class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-all">Horaires</button>
   </div>
 
   <!-- Liste des voyages -->
-  <div *ngIf="!selectedVoyage" class="voyage-list">
-    <div *ngFor="let voyage of filteredVoyages" class="voyage-card">
-      <div class="logo-section">
-        <img [src]="voyage.logo" alt="Logo {{ voyage.compagnie }}" class="logo" />
-      </div>
+  <div *ngIf="!selectedVoyage" class="space-y-4">
+    <div *ngFor="let voyage of filteredVoyages"
+      class="flex flex-col md:flex-row justify-between items-start md:items-center border-2 border-gray-200 rounded-xl p-5 bg-white hover:shadow-xl transition-all duration-300 hover:border-blue-300">
 
-      <div class="voyage-info">
-        <div class="compagnie">{{ voyage.compagnie }}</div>
-        <div class="voyage-details">
-          <strong>{{ voyage.type }}</strong> | {{ voyage.duree }}
-        </div>
-        <div class="itinerary">
-          <span>{{ voyage.aeroportDepart }}</span>
-          <span class="separator">→</span>
-          <span>{{ voyage.aeroportArrivee }}</span>
-        </div>
-        <div class="schedule">
-          <span><strong>Départ :</strong> {{ voyage.depart }}</span>
-          <span><strong>Arrivée :</strong> {{ voyage.arrivee }}</span>
+      <div class="flex items-center mb-4 md:mb-0">
+        <img [src]="voyage.logo" alt="Logo {{ voyage.compagnie }}"
+          class="w-12 h-12 mr-4 rounded-full border-2 border-blue-300" />
+
+        <div>
+          <div class="text-sm font-semibold text-gray-600">{{ voyage.compagnie }}</div>
+          <div class="text-xs text-gray-500 mb-2">
+            <strong>{{ voyage.type }}</strong> | {{ voyage.duree }}
+          </div>
+          <div class="font-bold text-lg text-gray-800 flex items-center gap-2">
+            <span>{{ voyage.aeroportDepart }}</span>
+            <span class="text-blue-500">✈️</span>
+            <span>{{ voyage.aeroportArrivee }}</span>
+          </div>
+          <div class="text-sm text-gray-600 mt-1">
+            <span><strong>Départ :</strong> {{ voyage.depart }}</span> |
+            <span><strong>Arrivée :</strong> {{ voyage.arrivee }}</span>
+          </div>
         </div>
       </div>
 
       <!-- Section Prix et Boutons alignés à droite -->
-      <div class="voyage-price-buttons">
-        <span class="price">{{ voyage.prix.toLocaleString() }} CFA</span>
-        <div class="buttons">
-          <button class="small-button reserve-button" (click)="onSelectVoyage(voyage)">Réserver</button>
-          &nbsp;
-          <button class="small-button details-button" (click)="onViewDetails(voyage)">Détails</button>
+      <div class="flex flex-col items-end">
+        <span class="text-2xl font-bold text-blue-600 mb-3">{{ voyage.prix.toLocaleString() }} CFA</span>
+        <div class="flex gap-2">
+          <button
+            class="px-4 py-2 bg-green-500 text-white text-sm rounded-lg hover:bg-green-600 transition-all duration-300 transform hover:scale-105"
+            (click)="onSelectVoyage(voyage)">
+            ✓ Réserver
+          </button>
+          <button
+            class="px-4 py-2 bg-blue-500 text-white text-sm rounded-lg hover:bg-blue-600 transition-all duration-300 transform hover:scale-105"
+            (click)="onViewDetails(voyage)">
+            📋 Détails
+          </button>
         </div>
       </div>
     </div>
   </div>
 
   <!-- Section des détails -->
-  <div *ngIf="selectedVoyage" class="details-section">
-    <button class="back-button" (click)="onBack()">Retour</button>
-    <h3>Détails du voyage</h3>
-    <div class="details-card">
-      <img [src]="selectedVoyage.logo" alt="Logo {{ selectedVoyage.compagnie }}" class="details-logo" />
-      <h4>{{ selectedVoyage.compagnie }}</h4>
-      <p><strong>Type :</strong> {{ selectedVoyage.type }}</p>
-      <p><strong>Durée :</strong> {{ selectedVoyage.duree }}</p>
-      <p><strong>Départ :</strong> {{ selectedVoyage.depart }} ({{ selectedVoyage.aeroportDepart }})</p>
-      <p><strong>Arrivée :</strong> {{ selectedVoyage.arrivee }} ({{ selectedVoyage.aeroportArrivee }})</p>
-      <p><strong>Prix :</strong> {{ selectedVoyage.prix.toLocaleString() }} CFA</p>
-      <hr />
-      <!-- Ajout de détails supplémentaires -->
-      <p><strong>Services inclus :</strong> {{ selectedVoyage.services }}</p>
-      <p><strong>Politique des bagages :</strong> {{ selectedVoyage.bagage }}</p>
-      <p><strong>Type de classe :</strong> {{ selectedVoyage.classe }}</p>
-      <p><strong>Repas :</strong> {{ selectedVoyage.repas }}</p>
-      <p><strong>Description :</strong> {{ selectedVoyage.description }}</p>
+  <div *ngIf="selectedVoyage"
+    class="mt-6 p-6 border-2 border-blue-200 rounded-xl bg-gradient-to-br from-blue-50 to-white shadow-lg">
+    <button class="px-4 py-2 mb-4 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400 transition-all"
+      (click)="onBack()">
+      ← Retour
+    </button>
+
+    <h3 class="text-2xl font-bold text-gray-800 mb-4">✈️ Détails du voyage</h3>
+
+    <div class="bg-white p-6 rounded-lg shadow-md">
+      <img [src]="selectedVoyage.logo" alt="Logo {{ selectedVoyage.compagnie }}"
+        class="w-16 h-16 mb-4 rounded-full border-2 border-blue-400" />
+      <h4 class="text-xl font-bold text-blue-600 mb-3">{{ selectedVoyage.compagnie }}</h4>
+
+      <div class="space-y-2 text-gray-700">
+        <p><strong>Type :</strong> {{ selectedVoyage.type }}</p>
+        <p><strong>Durée :</strong> {{ selectedVoyage.duree }}</p>
+        <p><strong>Départ :</strong> {{ selectedVoyage.depart }} ({{ selectedVoyage.aeroportDepart }})</p>
+        <p><strong>Arrivée :</strong> {{ selectedVoyage.arrivee }} ({{ selectedVoyage.aeroportArrivee }})</p>
+        <p class="text-2xl font-bold text-blue-600"><strong>Prix :</strong> {{ selectedVoyage.prix.toLocaleString() }}
+          CFA</p>
+      </div>
+
+      <hr class="my-4 border-gray-300" />
+
+      <div class="space-y-2 text-gray-700">
+        <p><strong>🛎️ Services inclus :</strong> {{ selectedVoyage.services }}</p>
+        <p><strong>🧳 Politique des bagages :</strong> {{ selectedVoyage.bagage }}</p>
+        <p><strong>🎫 Type de classe :</strong> {{ selectedVoyage.classe }}</p>
+        <p><strong>🍽️ Repas :</strong> {{ selectedVoyage.repas }}</p>
+        <p><strong>📝 Description :</strong> {{ selectedVoyage.description }}</p>
+      </div>
     </div>
   </div>
-
 </div>

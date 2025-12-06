@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import {FormsModule} from "@angular/forms";
+import { FormsModule } from "@angular/forms";
 
 @Component({
   selector: 'app-reservations',
@@ -13,7 +13,7 @@ import {FormsModule} from "@angular/forms";
 export class ReservationsComponent implements OnInit {
   reservation: {
     date_reservation: string;
-    time: string;
+    departureTime: string;
     name: string;
     email: string;
     phone: string;
@@ -26,7 +26,7 @@ export class ReservationsComponent implements OnInit {
     // Initialize reservation object
     this.reservation = {
       date_reservation: '',
-      time: '',
+      departureTime: '',
       name: '',
       email: '',
       phone: ''
@@ -37,10 +37,15 @@ export class ReservationsComponent implements OnInit {
     this.minDate = today.toISOString().split('T')[0];
 
     // Define available time slots
-    this.availableTimes = ['09:00 AM', '10:00 AM', '11:00 AM', '01:00 PM', '02:00 PM', '03:00 PM'];
+    this.availableTimes = [
+      '08:00', '08:30', '09:00', '09:30', '10:00', '10:30',
+      '11:00', '11:30', '12:00', '12:30', '13:00', '13:30',
+      '14:00', '14:30', '15:00', '15:30', '16:00', '16:30',
+      '17:00', '17:30', '18:00', '18:30', '19:00', '19:30'
+    ];
   }
 
-  ngOnInit(): void {}
+  ngOnInit(): void { }
 
   /**
    * Submit reservation data.
@@ -66,7 +71,7 @@ export class ReservationsComponent implements OnInit {
    * @returns boolean
    */
   validateReservation(): boolean {
-    const { date_reservation, time, name, email, phone } = this.reservation;
-    return date_reservation !== '' && time !== '' && name !== '' && email !== '' && phone !== '';
+    const { date_reservation, departureTime, name, email, phone } = this.reservation;
+    return date_reservation !== '' && departureTime !== '' && name !== '' && email !== '' && phone !== '';
   }
 }

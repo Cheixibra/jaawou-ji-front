@@ -1,231 +1,234 @@
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com"></script>
+<div class="min-h-screen bg-gray-50 py-8 px-4">
+  <div class="max-w-7xl mx-auto">
+    <!-- Header -->
+    <div class="mb-8 flex items-center gap-3">
+      <div class="p-3 bg-blue-100 rounded-lg">
+        <i-lucide name="plane" class="text-blue-600" [size]="32"></i-lucide>
+      </div>
+      <div>
+        <h1 class="text-3xl font-bold text-gray-800 mb-1">Nos Voyages</h1>
+        <p class="text-gray-600">Découvrez nos destinations exceptionnelles</p>
+      </div>
+    </div>
 
-<div class="container py-4">
-  <h1 class="text-center mb-3">Liste des Voyages</h1>
+    <!-- Gestion des erreurs -->
+    <div *ngIf="errorMessage" class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg mb-6">
+      {{ errorMessage }}
+    </div>
 
-  <!-- Gestion des erreurs -->
-  <div *ngIf="errorMessage" class="alert alert-danger">
-    {{ errorMessage }}
-  </div>
+    <!-- Basculer entre Vue Table et Vue Cartes -->
+    <div class="mb-6 flex justify-between items-center">
+      <button
+        class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors flex items-center gap-2"
+        (click)="toggleView()">
+        <i-lucide [name]="isTableView ? 'layout-grid' : 'table-2'" [size]="18"></i-lucide>
+        {{ isTableView ? 'Vue Cartes' : 'Vue Table' }}
+      </button>
+    </div>
 
-  <!-- Basculer entre Vue Table et Vue Cartes -->
-  <div class="mb-3 text-center">
-    <button class="btn btn-primary" (click)="toggleView()">
-      Basculer vers {{ isTableView ? 'Vue Cartes' : 'Vue Table' }}
-    </button>
-  </div>
+    <!-- Vue Table -->
+    <div *ngIf="isTableView">
+      <div class="bg-white rounded-xl border border-gray-200 overflow-hidden" *ngIf="voyages.length > 0; else noData">
+        <table class="w-full">
+          <thead class="bg-gray-50 border-b border-gray-200">
+            <tr>
+              <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">ID</th>
+              <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">Destination</th>
+              <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">Date de Départ</th>
+              <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">Prix</th>
+              <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">Disponibilité</th>
+              <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">Actions</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-200">
+            <tr *ngFor="let voyage of voyages; trackBy: trackById" class="hover:bg-gray-50">
+              <td class="px-4 py-3 text-sm text-gray-600">{{ voyage.id }}</td>
+              <td class="px-4 py-3 text-sm font-medium text-gray-800">{{ voyage.destination }}</td>
+              <td class="px-4 py-3 text-sm text-gray-600">{{ voyage.date_depart | date:'dd/MM/yyyy' }}</td>
+              <td class="px-4 py-3 text-sm font-semibold text-blue-600">{{ voyage.prix }} FCFA</td>
+              <td class="px-4 py-3">
+                <span class="px-2 py-1 text-xs rounded-full"
+                  [ngClass]="voyage.disponibilite ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-600'">
+                  {{ voyage.disponibilite ? '✓ Disponible' : '✗ Complet' }}
+                </span>
+              </td>
+              <td class="px-4 py-3">
+                <div class="flex gap-2">
+                  <button
+                    class="px-3 py-1 text-xs bg-amber-50 text-amber-700 rounded hover:bg-amber-100 transition-colors"
+                    (click)="onEdit(voyage)">Modifier</button>
+                  <button class="px-3 py-1 text-xs bg-red-50 text-red-700 rounded hover:bg-red-100 transition-colors"
+                    (click)="deleteVoyage(voyage.id)">Supprimer</button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
 
-  <!-- Vue Table -->
-  <div *ngIf="isTableView">
-    <table class="table table-bordered table-responsive-md" *ngIf="voyages.length > 0; else noData">
-      <thead>
-      <tr>
-        <th>ID</th>
-        <th>Destination</th>
-        <th>Date de Départ</th>
-        <th>Prix</th>
-        <th>Disponibilité</th>
-        <th>Actions</th>
-      </tr>
-      </thead>
-      <tbody>
-      <tr *ngFor="let voyage of voyages; trackBy: trackById">
-        <td>{{ voyage.id }}</td>
-        <td>{{ voyage.destination }}</td>
-        <td>{{ voyage.date_depart | date:'longDate' }}</td>
-        <td>{{ voyage.prix | currency:'EUR' }}</td>
-        <td>
-            <span class="badge" [ngClass]="{
-              'bg-success': voyage.disponibilite,
-              'bg-danger': !voyage.disponibilite
-            }">
-              {{ voyage.disponibilite ? 'Oui' : 'Non' }}
-            </span>
-        </td>
-        <td>
-          <button class="btn btn-warning btn-sm" (click)="onEdit(voyage)">Modifier</button>
-          <button class="btn btn-danger btn-sm" (click)="deleteVoyage(voyage.id)">Supprimer</button>
-        </td>
-      </tr>
-      </tbody>
-    </table>
-  </div>
-
-  <!-- Vue Cartes -->
-  <div *ngIf="!isTableView">
-    <div class="row">
-      <div class="col-md-4 mb-4" *ngFor="let voyage of voyages; trackBy: trackById">
-        <div class="card h-100 shadow-sm">
-          <img
-            src="https://source.unsplash.com/400x300/?travel,{{ voyage.destination }}"
-            alt="Image de {{ voyage.destination }}"
-            class="card-img-top"
-          />
-          <div class="card-body">
-            <h5 class="card-title text-primary">{{ voyage.destination }}</h5>
-            <p>
-              <strong>Départ :</strong> {{ voyage.date_depart | date:'longDate' }} <br />
-              <strong>Prix :</strong> {{ voyage.prix | currency:'EUR' }} <br />
-              <strong>Disponible :</strong>
-              <span class="badge" [ngClass]="{
-                'bg-success': voyage.disponibilite,
-                'bg-danger': !voyage.disponibilite
-              }">
-                {{ voyage.disponibilite ? 'Oui' : 'Non' }}
-              </span>
-            </p>
+    <!-- Vue Cartes -->
+    <div *ngIf="!isTableView">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div *ngFor="let voyage of voyages; trackBy: trackById"
+          class="bg-white rounded-xl overflow-hidden border border-gray-200 hover:border-blue-300 transition-all">
+          <div class="h-48 bg-gradient-to-br from-blue-100 to-indigo-100 flex items-center justify-center">
+            <i-lucide name="plane" class="text-blue-600" [size]="64"></i-lucide>
           </div>
-          <div class="card-footer d-flex justify-content-between">
-            <button
-              class="btn btn-warning btn-sm"
-              (click)="onEdit(voyage)"
-            >
-              Modifier
-            </button>
-            <button
-              class="btn btn-danger btn-sm"
-              (click)="deleteVoyage(voyage.id)"
-            >
-              Supprimer
-            </button>
+          <div class="p-5">
+            <div class="flex items-start justify-between mb-3">
+              <h3 class="text-xl font-bold text-gray-800">{{ voyage.destination }}</h3>
+              <span class="px-2 py-1 text-xs rounded-full"
+                [ngClass]="voyage.disponibilite ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-600'">
+                {{ voyage.disponibilite ? '✓ Disponible' : '✗ Complet' }}
+              </span>
+            </div>
+            <p class="text-gray-600 text-sm mb-4">{{ voyage.description }}</p>
+            <div class="space-y-2 mb-4">
+              <div class="flex items-center text-sm text-gray-600">
+                <i-lucide name="calendar" class="mr-2" [size]="16"></i-lucide>
+                {{ voyage.date_depart | date:'dd/MM/yyyy' }}
+              </div>
+              <div class="flex items-center text-lg font-bold text-blue-600">
+                <i-lucide name="dollar-sign" class="mr-2" [size]="16"></i-lucide>
+                {{ voyage.prix }} FCFA
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <button (click)="onEdit(voyage)"
+                class="flex-1 px-3 py-2 bg-amber-50 text-amber-700 rounded-lg hover:bg-amber-100 transition-colors text-sm font-medium flex items-center justify-center gap-1">
+                <i-lucide name="edit" [size]="14"></i-lucide> Modifier
+              </button>
+              <button (click)="deleteVoyage(voyage.id)"
+                class="flex-1 px-3 py-2 bg-red-50 text-red-700 rounded-lg hover:bg-red-100 transition-colors text-sm font-medium flex items-center justify-center gap-1">
+                <i-lucide name="trash-2" [size]="14"></i-lucide> Supprimer
+              </button>
+            </div>
           </div>
         </div>
       </div>
     </div>
-  </div>
 
-  <!-- Indicateur de chargement -->
-  <div *ngIf="isLoading" class="alert alert-info text-center mt-4">
-    Chargement des données, veuillez patienter...
-  </div>
-
-  <!-- Aucun voyage disponible -->
-  <ng-template #noData>
-    <div class="alert alert-warning text-center">
-      Aucun voyage disponible pour l'instant.
+    <!-- Indicateur de chargement -->
+    <div *ngIf="isLoading"
+      class="bg-blue-50 border border-blue-200 text-blue-700 px-4 py-3 rounded-lg text-center mt-6">
+      Chargement des données, veuillez patienter...
     </div>
-  </ng-template>
 
-  <!-- Formulaire de recherche -->
-  <div class="card my-4">
-    <div class="card-header bg-primary text-white">
-      <h5>Recherche de Voyages</h5>
-    </div>
-    <div class="card-body">
+    <!-- Aucun voyage disponible -->
+    <ng-template #noData>
+      <div class="bg-amber-50 border border-amber-200 text-amber-700 px-4 py-3 rounded-lg text-center">
+        Aucun voyage disponible pour l'instant.
+      </div>
+    </ng-template>
+
+    <!-- Formulaire de recherche -->
+    <div class="bg-white rounded-xl border border-gray-200 p-6 my-6">
+      <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2">
+        <i-lucide name="search" [size]="20"></i-lucide>
+        Recherche de Voyages
+      </h3>
       <form [formGroup]="searchForm" (ngSubmit)="onSearch()">
-        <div class="row">
-          <div class="col-md-3">
-            <label for="search_destination">Destination</label>
-            <input
-              type="text"
-              id="search_destination"
-              class="form-control"
-              formControlName="destination"
-              placeholder="Entrez la destination"
-            />
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+          <div>
+            <label for="search_destination" class="block text-sm font-medium text-gray-700 mb-2">Destination</label>
+            <input type="text" id="search_destination"
+              class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              formControlName="destination" placeholder="Ex: Dakar" />
           </div>
-          <div class="col-md-3">
-            <label for="search_date_depart">Date de Départ</label>
-            <input
-              type="date"
-              id="search_date_depart"
-              class="form-control"
-              formControlName="date_depart"
-            />
+          <div>
+            <label for="search_date_depart" class="block text-sm font-medium text-gray-700 mb-2">Date de Départ</label>
+            <input type="date" id="search_date_depart"
+              class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              formControlName="date_depart" />
           </div>
-          <div class="col-md-2">
-            <label for="search_prix_min">Prix Min</label>
-            <input
-              type="number"
-              id="search_prix_min"
-              class="form-control"
-              formControlName="prix_min"
-              placeholder="Min"
-            />
+          <div>
+            <label for="search_prix_min" class="block text-sm font-medium text-gray-700 mb-2">Prix Min</label>
+            <input type="number" id="search_prix_min"
+              class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              formControlName="prix_min" placeholder="Min" />
           </div>
-          <div class="col-md-2">
-            <label for="search_prix_max">Prix Max</label>
-            <input
-              type="number"
-              id="search_prix_max"
-              class="form-control"
-              formControlName="prix_max"
-              placeholder="Max"
-            />
+          <div>
+            <label for="search_prix_max" class="block text-sm font-medium text-gray-700 mb-2">Prix Max</label>
+            <input type="number" id="search_prix_max"
+              class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              formControlName="prix_max" placeholder="Max" />
           </div>
-          <div class="col-md-2 d-flex align-items-end">
-            <button type="submit" class="btn btn-primary w-100">Rechercher</button>
+          <div class="flex items-end">
+            <button type="submit"
+              class="w-full px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors flex items-center justify-center gap-2">
+              <i-lucide name="search" [size]="18"></i-lucide>
+              Rechercher
+            </button>
           </div>
         </div>
-        <div class="mt-3 text-end">
-          <button type="button" class="btn btn-secondary" (click)="resetFilters()">Réinitialiser les filtres</button>
+        <div class="mt-4 text-right">
+          <button type="button"
+            class="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors flex items-center gap-2 ml-auto"
+            (click)="resetFilters()">
+            <i-lucide name="x" [size]="18"></i-lucide>
+            Réinitialiser
+          </button>
         </div>
       </form>
     </div>
-  </div>
 
-  <!-- Formulaire d'édition -->
-  <div *ngIf="isEditing" class="card my-4">
-    <div class="card-header bg-warning text-dark">
-      <h5>Modifier le Voyage</h5>
-    </div>
-    <div class="card-body">
+    <!-- Formulaire d'édition -->
+    <div *ngIf="isEditing" class="bg-white rounded-xl border border-amber-200 p-6 my-6">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-bold text-gray-800 flex items-center gap-2">
+          <i-lucide name="edit" [size]="20"></i-lucide>
+          Modifier le Voyage
+        </h3>
+        <button (click)="cancelEdit()" class="text-gray-500 hover:text-gray-700">
+          <i-lucide name="x" [size]="24"></i-lucide>
+        </button>
+      </div>
       <form [formGroup]="editForm" (ngSubmit)="onUpdate()">
-        <div class="row">
-          <div class="col-md-6">
-            <label for="mod_partenaire_id">ID Partenaire</label>
-            <input
-              type="number"
-              id="mod_partenaire_id"
-              class="form-control"
-              formControlName="partenaire_id"
-              placeholder="Entrez l'ID du partenaire"
-            />
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label for="mod_partenaire_id" class="block text-sm font-medium text-gray-700 mb-2">ID Partenaire</label>
+            <input type="number" id="mod_partenaire_id"
+              class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              formControlName="partenaire_id" placeholder="ID du partenaire" />
           </div>
-          <div class="col-md-6">
-            <label for="mod_destination">Destination</label>
-            <input
-              type="text"
-              id="mod_destination"
-              class="form-control"
-              formControlName="destination"
-              placeholder="Entrez la destination"
-            />
+          <div>
+            <label for="mod_destination" class="block text-sm font-medium text-gray-700 mb-2">Destination</label>
+            <input type="text" id="mod_destination"
+              class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              formControlName="destination" placeholder="Ex: Dakar" />
           </div>
-          <div class="col-md-6">
-            <label for="mod_date_depart">Date de Départ</label>
-            <input
-              type="date"
-              id="mod_date_depart"
-              class="form-control"
-              formControlName="date_depart"
-            />
+          <div>
+            <label for="mod_date_depart" class="block text-sm font-medium text-gray-700 mb-2">Date de Départ</label>
+            <input type="date" id="mod_date_depart"
+              class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              formControlName="date_depart" />
           </div>
-          <div class="col-md-6">
-            <label for="mod_prix">Prix</label>
-            <input
-              type="number"
-              id="mod_prix"
-              class="form-control"
-              formControlName="prix"
-              placeholder="Entrez le prix"
-            />
+          <div>
+            <label for="mod_prix" class="block text-sm font-medium text-gray-700 mb-2">Prix (FCFA)</label>
+            <input type="number" id="mod_prix"
+              class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              formControlName="prix" placeholder="Prix" />
           </div>
-          <div class="col-md-6">
-            <label for="mod_disponibilite">Disponibilité</label>
-            <select
-              id="mod_disponibilite"
-              class="form-control"
-              formControlName="disponibilite"
-            >
+          <div>
+            <label for="mod_disponibilite" class="block text-sm font-medium text-gray-700 mb-2">Disponibilité</label>
+            <select id="mod_disponibilite"
+              class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              formControlName="disponibilite">
               <option [value]="true">Disponible</option>
               <option [value]="false">Indisponible</option>
             </select>
           </div>
-          <div class="col-md-6 d-flex align-items-end">
-            <button type="submit" class="btn btn-warning w-100">
-              Enregistrer les modifications
+          <div class="flex items-end gap-2">
+            <button type="submit"
+              class="flex-1 px-4 py-2 bg-amber-500 text-white rounded-lg hover:bg-amber-600 transition-colors flex items-center justify-center gap-2">
+              <i-lucide name="save" [size]="18"></i-lucide>
+              Enregistrer
+            </button>
+            <button type="button" (click)="cancelEdit()"
+              class="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors flex items-center gap-2">
+              <i-lucide name="x" [size]="18"></i-lucide>
+              Annuler
             </button>
           </div>
         </div>

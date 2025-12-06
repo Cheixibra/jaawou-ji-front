@@ -1,83 +1,102 @@
 <header class="fixed w-full top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm">
-  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex justify-between items-center h-20">
-      <!-- Logo -->
-      <div class="flex items-center space-x-3 cursor-pointer" routerLink="/homepage">
-        <div class="relative">
-          <div class="absolute inset-0 bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl blur opacity-75"></div>
-          <div class="relative bg-gradient-to-r from-blue-600 to-purple-600 p-3 rounded-2xl">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-          </div>
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-20">
+            <!-- Logo -->
+            <div class="flex items-center space-x-3 cursor-pointer" routerLink="/homepage">
+                <div class="relative">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl blur opacity-75">
+                    </div>
+                    <div class="relative bg-gradient-to-r from-blue-600 to-purple-600 p-3 rounded-2xl">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-white" fill="none"
+                            viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                </div>
+                <div>
+                    <h1
+                        class="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                        Jaawou Ji</h1>
+                    <p class="text-xs text-gray-500 -mt-1">Travel Agency</p>
+                </div>
+            </div>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden lg:flex items-center space-x-8">
+                <a routerLink="/homepage" routerLinkActive="text-blue-600" [routerLinkActiveOptions]="{exact: true}"
+                    class="text-gray-700 hover:text-blue-600 font-medium transition-all duration-200 relative group">
+                    Accueil
+                    <span
+                        class="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-600 group-hover:w-full transition-all duration-300"></span>
+                </a>
+                <a routerLink="/voyages" routerLinkActive="text-blue-600"
+                    class="text-gray-700 hover:text-blue-600 font-medium transition-all duration-200 relative group">
+                    Voyages
+                    <span
+                        class="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-600 group-hover:w-full transition-all duration-300"></span>
+                </a>
+                <a routerLink="/reservations" routerLinkActive="text-blue-600"
+                    class="text-gray-700 hover:text-blue-600 font-medium transition-all duration-200 relative group">
+                    Réservations
+                    <span
+                        class="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-600 group-hover:w-full transition-all duration-300"></span>
+                </a>
+                <a routerLink="/dashboard" routerLinkActive="text-blue-600"
+                    class="text-gray-700 hover:text-blue-600 font-medium transition-all duration-200 relative group">
+                    Dashboard
+                    <span
+                        class="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-600 group-hover:w-full transition-all duration-300"></span>
+                </a>
+            </nav>
+
+            <!-- CTA Buttons -->
+            <div class="hidden lg:flex items-center space-x-4">
+                <button (click)="logout()"
+                    class="px-6 py-2.5 text-gray-700 hover:text-blue-600 font-medium transition-all duration-200 flex items-center space-x-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                    </svg>
+                    <span>Déconnexion</span>
+                </button>
+                <button routerLink="/reservations"
+                    class="px-6 py-2.5 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-full font-semibold hover:shadow-lg hover:scale-105 transition-all duration-200">
+                    Réserver maintenant
+                </button>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button (click)="toggleMenu()" class="lg:hidden p-2 text-gray-700 hover:text-blue-600">
+                <svg *ngIf="!isMenuOpen" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none"
+                    viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+                <svg *ngIf="isMenuOpen" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none"
+                    viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
         </div>
-        <div>
-          <h1 class="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">Jaawou Ji</h1>
-          <p class="text-xs text-gray-500 -mt-1">Travel Agency</p>
+
+        <!-- Mobile Menu -->
+        <div *ngIf="isMenuOpen" class="lg:hidden py-4 border-t border-gray-100 animate-fade-in">
+            <nav class="flex flex-col space-y-4">
+                <a (click)="navigateTo('/homepage')"
+                    class="text-gray-700 hover:text-blue-600 font-medium py-2 cursor-pointer">Accueil</a>
+                <a (click)="navigateTo('/voyages')"
+                    class="text-gray-700 hover:text-blue-600 font-medium py-2 cursor-pointer">Voyages</a>
+                <a (click)="navigateTo('/reservations')"
+                    class="text-gray-700 hover:text-blue-600 font-medium py-2 cursor-pointer">Réservations</a>
+                <a (click)="navigateTo('/dashboard')"
+                    class="text-gray-700 hover:text-blue-600 font-medium py-2 cursor-pointer">Dashboard</a>
+                <button (click)="logout()"
+                    class="text-left text-gray-700 hover:text-blue-600 font-medium py-2">Déconnexion</button>
+            </nav>
         </div>
-      </div>
-
-      <!-- Desktop Navigation -->
-      <nav class="hidden lg:flex items-center space-x-8">
-        <a routerLink="/homepage" routerLinkActive="text-blue-600" [routerLinkActiveOptions]="{exact: true}"
-           class="text-gray-700 hover:text-blue-600 font-medium transition-all duration-200 relative group">
-          Accueil
-          <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-600 group-hover:w-full transition-all duration-300"></span>
-        </a>
-        <a routerLink="/voyages" routerLinkActive="text-blue-600"
-           class="text-gray-700 hover:text-blue-600 font-medium transition-all duration-200 relative group">
-          Voyages
-          <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-600 group-hover:w-full transition-all duration-300"></span>
-        </a>
-        <a routerLink="/reservations" routerLinkActive="text-blue-600"
-           class="text-gray-700 hover:text-blue-600 font-medium transition-all duration-200 relative group">
-          Réservations
-          <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-600 group-hover:w-full transition-all duration-300"></span>
-        </a>
-        <a routerLink="/dashboard" routerLinkActive="text-blue-600"
-           class="text-gray-700 hover:text-blue-600 font-medium transition-all duration-200 relative group">
-          Dashboard
-          <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-600 group-hover:w-full transition-all duration-300"></span>
-        </a>
-      </nav>
-
-      <!-- CTA Buttons -->
-      <div class="hidden lg:flex items-center space-x-4">
-        <button (click)="logout()"
-                class="px-6 py-2.5 text-gray-700 hover:text-blue-600 font-medium transition-all duration-200 flex items-center space-x-2">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-          </svg>
-          <span>Déconnexion</span>
-        </button>
-        <button routerLink="/reservations"
-                class="px-6 py-2.5 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-full font-semibold hover:shadow-lg hover:scale-105 transition-all duration-200">
-          Réserver maintenant
-        </button>
-      </div>
-
-      <!-- Mobile Menu Button -->
-      <button (click)="toggleMenu()" class="lg:hidden p-2 text-gray-700 hover:text-blue-600">
-        <svg *ngIf="!isMenuOpen" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-        <svg *ngIf="isMenuOpen" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-        </svg>
-      </button>
     </div>
-
-    <!-- Mobile Menu -->
-    <div *ngIf="isMenuOpen" class="lg:hidden py-4 border-t border-gray-100">
-      <nav class="flex flex-col space-y-4">
-        <a (click)="navigateTo('/homepage')" class="text-gray-700 hover:text-blue-600 font-medium py-2">Accueil</a>
-        <a (click)="navigateTo('/voyages')" class="text-gray-700 hover:text-blue-600 font-medium py-2">Voyages</a>
-        <a (click)="navigateTo('/reservations')" class="text-gray-700 hover:text-blue-600 font-medium py-2">Réservations</a>
-        <a (click)="navigateTo('/dashboard')" class="text-gray-700 hover:text-blue-600 font-medium py-2">Dashboard</a>
-        <button (click)="logout()" class="text-left text-gray-700 hover:text-blue-600 font-medium py-2">Déconnexion</button>
-      </nav>
-    </div>
-  </div>
 </header>
 
 <!-- Spacer pour le header fixe -->

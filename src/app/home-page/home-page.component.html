@@ -1,46 +1,111 @@
-<div class="hero-container">
-  <!-- Image de fond -->
-  <div class="hero-bg"></div>
+<!-- Hero Section avec Tailwind CSS -->
+<div class="relative w-screen h-[95vh] overflow-hidden text-center text-white font-sans">
+  <!-- Image de fond avec overlay -->
+  <div class="absolute inset-0 bg-cover bg-center brightness-75 -z-10"
+    style="background-image: url('https://images.unsplash.com/photo-1526481280693-3bfa7568e0f3?q=80&w=1471&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');">
+  </div>
 
   <!-- Contenu principal -->
-  <div class="hero-content">
-    <h1>Libérez votre vie, voyagez où bon vous semble</h1>
-    <p>
+  <div class="mt-[15%]">
+    <h1 class="text-5xl md:text-6xl font-bold mb-4">Libérez votre vie, voyagez où bon vous semble</h1>
+    <p class="text-xl md:text-2xl">
       Explorez les destinations de rêve et laissez Jaawou Ji vous emmener là où vos envies vous mènent.
     </p>
   </div>
 
   <!-- Boîte de recherche -->
-  <div class="search-box">
-    <div class="tab-container">
-      <button class="tab active">Vol</button>
-      <button class="tab">Hôtel</button>
+  <div
+    class="absolute bottom-[5%] left-1/2 transform -translate-x-1/2 w-[85%] max-w-[1000px] bg-white/95 backdrop-blur-sm text-gray-800 rounded-2xl shadow-xl border border-gray-200 p-8">
+    <!-- Onglets -->
+    <div class="flex justify-center mb-6 gap-3 bg-gray-50 p-1.5 rounded-xl">
+      <button
+        class="flex-1 px-6 py-3 bg-white text-blue-600 font-semibold rounded-lg shadow-sm transition-all duration-300 flex items-center justify-center gap-2 group">
+        <i-lucide name="plane" class="text-blue-600 group-hover:scale-110 transition-transform" [size]="20"></i-lucide>
+        Vol
+      </button>
+      <button
+        class="flex-1 px-6 py-3 text-gray-600 font-medium rounded-lg hover:bg-white hover:shadow-sm transition-all duration-300 flex items-center justify-center gap-2 group">
+        <i-lucide name="hotel" class="text-gray-600 group-hover:text-blue-600 group-hover:scale-110 transition-all"
+          [size]="20"></i-lucide>
+        Hôtel
+      </button>
     </div>
 
-    <div class="search-container">
-      <div class="search-fields">
-        <div class="field">
-          <label>Départ</label>
-          <input type="text" placeholder="Dubai" />
-        </div>
-        <div class="field">
-          <label>Destination</label>
-          <input type="text" placeholder="New York" />
-        </div>
-        <div class="field">
-          <label>Aller</label>
-          <input type="date" />
-        </div>
-        <div class="field">
-          <label>Retour</label>
-          <input type="date" />
+    <!-- Champs de recherche -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+      <!-- Départ -->
+      <div class="flex flex-col group">
+        <label class="text-xs text-gray-500 mb-2 font-semibold uppercase tracking-wider flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-blue-500" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          Départ
+        </label>
+        <div class="relative">
+          <input type="text" placeholder="Dakar, Sénégal"
+            class="w-full px-4 py-3.5 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all bg-gray-50 group-hover:bg-white" />
         </div>
       </div>
-      <button class="search-button" (click)="goToVoyages()">
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
-          <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-            d="m17 17l4 4M3 11a8 8 0 1 0 16 0a8 8 0 0 0-16 0" />
+
+      <!-- Destination -->
+      <div class="flex flex-col group">
+        <label class="text-xs text-gray-500 mb-2 font-semibold uppercase tracking-wider flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-blue-500" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+          </svg>
+          Destination
+        </label>
+        <div class="relative">
+          <input type="text" placeholder="Paris, France"
+            class="w-full px-4 py-3.5 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all bg-gray-50 group-hover:bg-white" />
+        </div>
+      </div>
+
+      <!-- Date Aller -->
+      <div class="flex flex-col group">
+        <label class="text-xs text-gray-500 mb-2 font-semibold uppercase tracking-wider flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-blue-500" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          Date Aller
+        </label>
+        <input type="date"
+          class="px-4 py-3.5 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all bg-gray-50 group-hover:bg-white" />
+      </div>
+
+      <!-- Date Retour -->
+      <div class="flex flex-col group">
+        <label class="text-xs text-gray-500 mb-2 font-semibold uppercase tracking-wider flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-blue-500" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          Date Retour
+        </label>
+        <input type="date"
+          class="px-4 py-3.5 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all bg-gray-50 group-hover:bg-white" />
+      </div>
+    </div>
+
+    <!-- Bouton de recherche -->
+    <div class="mt-6">
+      <button (click)="goToVoyages()"
+        class="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white px-6 py-4 rounded-xl flex items-center justify-center gap-3 transition-all duration-300 transform hover:scale-[1.02] shadow-lg hover:shadow-xl font-semibold text-lg">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.35-4.35"></path>
         </svg>
+        Rechercher votre voyage
       </button>
     </div>
   </div>
@@ -159,84 +224,90 @@
   </div>
 </section>
 
-<section class="partners-section py-16">
-  <div class="container mx-auto text-center">
-    <h2 class="text-4xl font-bold mb-12 " style="font-family: 'Apple Chancery', 'serif'">~ Nos Partenaires ~</h2>
+<!-- Section Pourquoi nous choisir -->
+<section class="py-16 bg-gradient-to-b from-gray-50 to-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12">
+      <h2 class="text-4xl font-bold text-gray-800 mb-4" style="font-family: 'Apple Chancery', 'serif'">~ Pourquoi
+        choisir Jaawou Ji ? ~</h2>
+      <p class="text-lg text-gray-600">Nous rendons chaque voyage inoubliable</p>
+    </div>
 
-    <!-- Carrousel de Logos -->
-    <div class="partners-carousel overflow-hidden">
-      <div class="partners-wrapper flex space-x-10 animate-marquee">
-        <!-- Logo 1 -->
-        <div class="partner-logo">
-          <img src="https://www.svgrepo.com/show/303108/google-icon-logo.svg" alt="MTN Logo" class="w-32 h-auto" />
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <!-- Avantage 1 -->
+      <div class="text-center group">
+        <div
+          class="w-20 h-20 mx-auto mb-4 rounded-full flex items-center justify-center group-hover:bg-blue-200 transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 text-blue-600" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
         </div>
-        <!-- Logo 2 -->
-        <div class="partner-logo">
-          <img src="https://www.svgrepo.com/show/303137/airbnb-2-logo.svg" alt="Orange Logo" class="w-32 h-auto" />
+        <h3 class="text-xl font-bold text-gray-800 mb-2">Meilleurs Prix</h3>
+        <p class="text-gray-600">Tarifs compétitifs garantis sur toutes nos destinations</p>
+      </div>
+
+      <!-- Avantage 2 -->
+      <div class="text-center group">
+        <div
+          class="w-20 h-20 mx-auto mb-4 rounded-full flex items-center justify-center group-hover:bg-green-200 transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 text-green-600" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+          </svg>
         </div>
-        <!-- Logo 3 -->
-        <div class="partner-logo">
-          <img src="https://www.svgrepo.com/show/303146/ethereum-logo.svg" alt="Bouygues Telecom" class="w-32 h-auto" />
+        <h3 class="text-xl font-bold text-gray-800 mb-2">Réservation Sécurisée</h3>
+        <p class="text-gray-600">Paiement 100% sécurisé et protection de vos données</p>
+      </div>
+
+      <!-- Avantage 3 -->
+      <div class="text-center group">
+        <div
+          class="w-20 h-20 mx-auto mb-4 rounded-full flex items-center justify-center group-hover:bg-purple-200 transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 text-purple-600" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
         </div>
-        <!-- Logo 4 -->
-        <div class="partner-logo">
-          <img src="https://www.svgrepo.com/show/303205/html-5-logo.svg" alt="CFAO Logo" class="w-32 h-auto" />
+        <h3 class="text-xl font-bold text-gray-800 mb-2">Support 24/7</h3>
+        <p class="text-gray-600">Notre équipe à votre écoute à tout moment</p>
+      </div>
+
+      <!-- Avantage 4 -->
+      <div class="text-center group">
+        <div
+          class="w-20 h-20 mx-auto mb-4 rounded-full flex items-center justify-center group-hover:bg-amber-200 transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 text-amber-600" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+          </svg>
         </div>
-        <!-- Logo 5 -->
-        <div class="partner-logo">
-          <img src="https://www.svgrepo.com/show/303168/amazon-icon-logo.svg" alt="TotalEnergies Logo"
-            class="w-32 h-auto" />
-        </div>
-        <!-- Logo 6 -->
-        <div class="partner-logo">
-          <img src="https://www.svgrepo.com/show/303210/figma-1-logo.svg" alt="Unilever Logo" class="w-32 h-auto" />
-        </div>
-        <div class="partner-logo">
-          <img src="https://www.svgrepo.com/show/303248/mastercard-2-logo.svg" alt="Unilever Logo"
-            class="w-32 h-auto" />
-        </div>
-        <div class="partner-logo">
-          <img src="https://www.svgrepo.com/show/303208/php-1-logo.svg" alt="Unilever Logo" class="w-32 h-auto" />
-        </div>
+        <h3 class="text-xl font-bold text-gray-800 mb-2">Expériences Uniques</h3>
+        <p class="text-gray-600">Des voyages sur mesure adaptés à vos envies</p>
       </div>
     </div>
-  </div>
-  <div class="container mx-auto text-center">
-    <!-- Carrousel de Logos -->
-    <div class="partners-carousel overflow-hidden">
-      <div class="partners-wrapper flex space-x-10 animate-marquee">
-        <!-- Logo 1 -->
-        <div class="partner-logo">
-          <img src="https://www.svgrepo.com/show/303283/microsoft-powerpoint-2013-logo.svg" alt="MTN Logo"
-            class="w-32 h-auto" />
-        </div>
-        <!-- Logo 2 -->
-        <div class="partner-logo">
-          <img src="https://www.svgrepo.com/show/303303/oracle-6-logo.svg" alt="Orange Logo" class="w-32 h-auto" />
-        </div>
-        <!-- Logo 3 -->
-        <div class="partner-logo">
-          <img src="https://www.svgrepo.com/show/303287/bitcoin-logo.svg" alt="Bouygues Telecom" class="w-32 h-auto" />
-        </div>
-        <!-- Logo 4 -->
-        <div class="partner-logo">
-          <img src="https://www.svgrepo.com/show/303301/postgresql-logo.svg" alt="CFAO Logo" class="w-32 h-auto" />
-        </div>
-        <!-- Logo 5 -->
-        <div class="partner-logo">
-          <img src="https://www.svgrepo.com/show/303230/angular-icon-logo.svg" alt="TotalEnergies Logo"
-            class="w-32 h-auto" />
-        </div>
-        <!-- Logo 6 -->
-        <div class="partner-logo">
-          <img src="https://www.svgrepo.com/show/303266/nodejs-icon-logo.svg" alt="Unilever Logo" class="w-32 h-auto" />
-        </div>
-        <div class="partner-logo">
-          <img src="https://www.svgrepo.com/show/303308/asus-6630-logo.svg" alt="Unilever Logo" class="w-32 h-auto" />
-        </div>
-        <div class="partner-logo">
-          <img src="https://www.svgrepo.com/show/303600/typescript-logo.svg" alt="Unilever Logo" class="w-32 h-auto" />
-        </div>
+
+    <!-- Stats Section -->
+    <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+      <div>
+        <div class="text-4xl font-bold text-blue-600 mb-2">500+</div>
+        <div class="text-gray-600">Destinations</div>
+      </div>
+      <div>
+        <div class="text-4xl font-bold text-green-600 mb-2">10K+</div>
+        <div class="text-gray-600">Clients Satisfaits</div>
+      </div>
+      <div>
+        <div class="text-4xl font-bold text-purple-600 mb-2">15</div>
+        <div class="text-gray-600">Années d'Expérience</div>
+      </div>
+      <div>
+        <div class="text-4xl font-bold text-amber-600 mb-2">98%</div>
+        <div class="text-gray-600">Taux de Satisfaction</div>
       </div>
     </div>
   </div>

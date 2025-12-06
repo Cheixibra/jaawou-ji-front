@@ -3,28 +3,28 @@ import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { CommonModule } from '@angular/common';
 
 @Component({
-  selector: 'app-header',
-  standalone: true,
-  imports: [CommonModule, RouterLink, RouterLinkActive],
-  templateUrl: './header.component.html',
-  styleUrls: ['./header.component.css']
+    selector: 'app-header',
+    standalone: true,
+    imports: [CommonModule, RouterLink, RouterLinkActive],
+    templateUrl: './header.component.html',
+    styleUrls: ['./header.component.css']
 })
 export class HeaderComponent {
-  isMenuOpen = false;
+    isMenuOpen = false;
 
-  constructor(private router: Router) {}
+    constructor(private router: Router) { }
 
-  toggleMenu() {
-    this.isMenuOpen = !this.isMenuOpen;
-  }
+    toggleMenu() {
+        this.isMenuOpen = !this.isMenuOpen;
+    }
 
-  logout() {
-    localStorage.removeItem('access_token');
-    this.router.navigate(['/login']);
-  }
+    logout() {
+        localStorage.removeItem('access_token');
+        this.router.navigate(['/login']);
+    }
 
-  navigateTo(route: string) {
-    this.router.navigate([route]);
-    this.isMenuOpen = false;
-  }
+    navigateTo(route: string) {
+        this.router.navigate([route]);
+        this.isMenuOpen = false;
+    }
 }

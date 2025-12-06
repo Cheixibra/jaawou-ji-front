@@ -5,6 +5,7 @@ import { FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { NgOptimizedImage, CommonModule } from "@angular/common";
 import { BaseChartDirective } from 'ng2-charts';
 import { PieChartModule } from "@swimlane/ngx-charts";
+import { LucideAngularModule, Plane, Calendar, DollarSign, Edit, Trash2, Search, LayoutGrid, Table2, X, Save, Hotel } from 'lucide-angular';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
@@ -50,6 +51,9 @@ import { ReservationsManagementComponent } from './reservations-management/reser
     FormsModule,
     HammerModule,
     NgOptimizedImage,
+
+    // Lucide Icons
+    LucideAngularModule.pick({ Plane, Calendar, DollarSign, Edit, Trash2, Search, LayoutGrid, Table2, X, Save, Hotel }),
 
     // Modules de graphiques
     BaseChartDirective,

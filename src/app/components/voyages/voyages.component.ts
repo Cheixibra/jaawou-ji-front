@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { VoyageService } from 'src/app/services/voyage.service';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { LucideAngularModule, Plane, Calendar, DollarSign, Edit, Trash2, Search, LayoutGrid, Table2, X, Save } from 'lucide-angular';
 
 @Component({
   selector: 'app-voyages',
@@ -8,15 +9,69 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
   styleUrls: ['./voyages.component.css']
 })
 export class VoyagesComponent implements OnInit {
-  voyages: any[] = [];
+  voyages: any[] = [
+    {
+      id: 1,
+      destination: 'Dakar',
+      date_depart: '2025-12-15',
+      prix: 450,
+      disponibilite: true,
+      partenaire_id: 1,
+      description: 'Découvrez la capitale du Sénégal'
+    },
+    {
+      id: 2,
+      destination: 'Saint-Louis',
+      date_depart: '2025-12-20',
+      prix: 380,
+      disponibilite: true,
+      partenaire_id: 2,
+      description: 'Visitez la perle du Nord'
+    },
+    {
+      id: 3,
+      destination: 'Saly',
+      date_depart: '2025-12-25',
+      prix: 520,
+      disponibilite: true,
+      partenaire_id: 1,
+      description: 'Plages paradisiaques de la Petite Côte'
+    },
+    {
+      id: 4,
+      destination: 'Ziguinchor',
+      date_depart: '2026-01-05',
+      prix: 420,
+      disponibilite: false,
+      partenaire_id: 3,
+      description: 'Explorez la Casamance'
+    },
+    {
+      id: 5,
+      destination: 'Touba',
+      date_depart: '2026-01-10',
+      prix: 350,
+      disponibilite: true,
+      partenaire_id: 2,
+      description: 'Capitale religieuse du Sénégal'
+    },
+    {
+      id: 6,
+      destination: 'Cap Skirring',
+      date_depart: '2026-01-15',
+      prix: 580,
+      disponibilite: true,
+      partenaire_id: 1,
+      description: 'Paradis des surfeurs'
+    }
+  ];
   errorMessage: string = '';
   editForm: FormGroup;
   searchForm: FormGroup;
   isEditing: boolean = false;
-  isLoading: boolean = false; // Nouveau champ pour l'indicateur de chargement
-  //currentVoyageId: number | null = null;
-  selectedVoyage: any | null = null; // Ajout de la variable selectedVoyage
-  isTableView = true; // Vue par défaut : tableau
+  isLoading: boolean = false;
+  selectedVoyage: any | null = null;
+  isTableView = false; // Vue par défaut : cartes
 
   constructor(
     private voyageService: VoyageService,

@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
+import { LucideAngularModule, Plane, Hotel } from 'lucide-angular';
 
 @Component({
   selector: 'app-home-page',

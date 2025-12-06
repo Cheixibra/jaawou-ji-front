@@ -1,7 +1,7 @@
 <!-- dashboard.component.html -->
-<div class="flex h-screen bg-gray-100">
+<div class="flex h-screen bg-gray-100 overflow-hidden">
   <!-- Sidebar -->
-  <div class="w-64 bg-gradient-to-b from-blue-800 to-blue-900 text-white p-6 shadow-xl">
+  <div class="w-64 bg-gradient-to-b from-blue-800 to-blue-900 text-white p-6 shadow-xl flex flex-col">
     <div class="mb-8">
       <h2 class="text-3xl font-bold flex items-center space-x-2">
         <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -13,7 +13,7 @@
       <p class="text-blue-200 text-sm mt-1">Admin Dashboard</p>
     </div>
 
-    <ul class="space-y-2">
+    <ul class="space-y-2 flex-1">
       <li>
         <button (click)="navigateTo('/dashboard')"
           class="w-full hover:bg-blue-700 p-3 rounded-lg flex items-center transition-all duration-200 group">
@@ -76,10 +76,10 @@
       </li>
     </ul>
 
-    <!-- Logout Button -->
-    <div class="absolute bottom-6 left-6 right-6">
+    <!-- Logout Button au bas du sidebar -->
+    <div class="mt-auto pt-4">
       <button (click)="logout()"
-        class="w-full bg-red-500 hover:bg-red-600 p-3 rounded-lg flex items-center justify-center transition-all duration-200 shadow-lg hover:shadow-xl transform hover:scale-105">
+        class="w-full p-3 rounded-lg flex items-center justify-center transition-all duration-200 hover:shadow-sm transform hover:scale-105">
         <svg xmlns="http://www.w3.org/2000/svg" class="mr-2 h-5 w-5" fill="none" viewBox="0 0 24 24"
           stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -91,26 +91,26 @@
   </div>
 
   <!-- Main Content -->
-  <div class="flex-1 overflow-y-auto">
+  <div class="flex-1 flex flex-col overflow-hidden">
     <!-- Header -->
-    <div class="bg-white shadow-sm p-6 mb-6">
+    <div class="p-6">
       <h1 class="text-3xl font-bold text-gray-800">Tableau de bord</h1>
       <p class="text-gray-600 mt-1">Bienvenue sur votre espace administrateur</p>
     </div>
 
-    <div class="p-6">
+    <div class="flex-1 overflow-y-auto p-6">
       <!-- Statistiques -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
         <!-- Card 1: Total Voyages -->
         <div
-          class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 border-l-4 border-blue-500">
+          class="bg-white p-6 rounded-xl hover:shadow-sm hover:shadow-xl transition-shadow duration-300 border-l-4 border-blue-500">
           <div class="flex items-center justify-between">
             <div>
               <p class="text-gray-500 text-sm font-medium mb-1">Total Voyages</p>
-              <h3 class="text-4xl font-bold text-gray-800">120</h3>
+              <h3 class="text-2xl font-bold text-gray-800">120</h3>
               <p class="text-green-500 text-sm mt-2">↑ +12% ce mois</p>
             </div>
-            <div class="bg-blue-100 p-4 rounded-full">
+            <div class="p-4 rounded-full">
               <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-blue-600" fill="none" viewBox="0 0 24 24"
                 stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -123,14 +123,14 @@
 
         <!-- Card 2: Réservations -->
         <div
-          class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 border-l-4 border-purple-500">
+          class="bg-white p-6 rounded-xl hover:shadow-sm hover:shadow-xl transition-shadow duration-300 border-l-4 border-purple-500">
           <div class="flex items-center justify-between">
             <div>
               <p class="text-gray-500 text-sm font-medium mb-1">Réservations</p>
-              <h3 class="text-4xl font-bold text-gray-800">356</h3>
+              <h3 class="text-2xl font-bold text-gray-800">356</h3>
               <p class="text-green-500 text-sm mt-2">↑ +8% ce mois</p>
             </div>
-            <div class="bg-purple-100 p-4 rounded-full">
+            <div class="p-4 rounded-full">
               <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-purple-600" fill="none" viewBox="0 0 24 24"
                 stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -143,14 +143,14 @@
 
         <!-- Card 3: Clients -->
         <div
-          class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 border-l-4 border-green-500">
+          class="bg-white p-6 rounded-xl hover:shadow-sm hover:shadow-xl transition-shadow duration-300 border-l-4 border-green-500">
           <div class="flex items-center justify-between">
             <div>
               <p class="text-gray-500 text-sm font-medium mb-1">Clients</p>
-              <h3 class="text-4xl font-bold text-gray-800">248</h3>
+              <h3 class="text-2xl font-bold text-gray-800">248</h3>
               <p class="text-green-500 text-sm mt-2">↑ +15% ce mois</p>
             </div>
-            <div class="bg-green-100 p-4 rounded-full">
+            <div class="p-4 rounded-full">
               <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-green-600" fill="none" viewBox="0 0 24 24"
                 stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -162,18 +162,30 @@
         </div>
       </div>
 
-      <!-- Graphique des Voyages -->
-      <div class="bg-white p-6 rounded-xl shadow-lg">
-        <h3 class="text-2xl font-bold text-gray-800 mb-6">Répartition des Voyages</h3>
-        <div class="flex justify-center">
-          <ngx-charts-pie-chart [view]="view" [results]="pieChartData" [legend]="legend" [doughnut]="doughnut"
-            [labels]="labels">
-          </ngx-charts-pie-chart>
+      <!-- Graphiques - Line Chart et Doughnut Chart côte à côte -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+        <!-- Line Chart -->
+        <div class="bg-white p-5 rounded-xl hover:shadow-sm">
+          <h3 class="text-xl font-medium text-gray-800 mb-6">Évolution des Réservations</h3>
+          <div class="relative" style="height: 300px;">
+            <canvas baseChart [data]="lineChartData" [options]="lineChartOptions" [type]="lineChartType">
+            </canvas>
+          </div>
+        </div>
+
+        <!-- Doughnut Chart -->
+        <div class="bg-white p-5 rounded-xl hover:shadow-sm">
+          <h3 class="text-xl font-medium text-gray-800 mb-6">Répartition des Voyages</h3>
+          <div class="flex justify-center">
+            <ngx-charts-pie-chart [view]="[500, 300]" [results]="pieChartData" [legend]="true" [doughnut]="true"
+              [labels]="true">
+            </ngx-charts-pie-chart>
+          </div>
         </div>
       </div>
 
       <!-- Dernières Réservations -->
-      <div class="mt-8 bg-white rounded-xl shadow-lg overflow-hidden">
+      <div class="mt-8 bg-white rounded-xl hover:shadow-sm overflow-hidden">
         <div class="p-6">
           <h3 class="text-2xl font-bold text-gray-800 mb-4">Dernières Réservations</h3>
         </div>
@@ -181,10 +193,10 @@
           <table class="min-w-full divide-y divide-gray-200">
             <thead class="bg-gray-50">
               <tr>
-                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Client</th>
-                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Voyage</th>
-                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
-                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Statut</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500">Client</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500">Voyage</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500">Date</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500">Statut</th>
               </tr>
             </thead>
             <tbody class="bg-white divide-y divide-gray-200">
