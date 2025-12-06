@@ -75,3 +75,6 @@ export class ReservationsComponent implements OnInit {
     return date_reservation !== '' && departureTime !== '' && name !== '' && email !== '' && phone !== '';
   }
 }
+
+
+
